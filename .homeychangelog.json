@@ -1,4 +1,7 @@
 {
+  "1.7.3": {
+    "en": "Fixed adding more than one Save Connect unit. Internal improvements for better stability."
+  },
   "1.7.2": {
     "en": "Fixed issue with unavailable devices due to discovery not working."
   },

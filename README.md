@@ -91,6 +91,11 @@ Use at your own risk. I accept no responsibility for any damages caused by using
 
 ## Release Notes:
 
+#### 1.7.3
+
+- Fixed adding more than one Save Connect unit
+- Internal improvements for better stability
+
 #### 1.7.2
 
 - Fixed issue with unavailable devices due to discovery not working
