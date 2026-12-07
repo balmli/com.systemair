@@ -40,7 +40,7 @@ There is no automated test suite.
 
 ## CI
 
-GitHub Actions (`.github/workflows/validate.yml`) runs on pushes to `main` and on pull requests: `npm ci`, `npm run build` and Homey `publish`-level validation.
+GitHub Actions (`.github/workflows/validate.yml`) runs on pushes to `main` and on pull requests: `npm ci`, `npm run build` and Homey `publish`-level validation. It calls the shared workflow `homey-app.yml` in https://github.com/balmli/.github, which also audits production dependencies (`npm audit --omit=dev --audit-level=high`). Change the shared checks there, not in this repository.
 
 ## Releasing
 
