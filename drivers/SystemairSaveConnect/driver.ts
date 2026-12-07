@@ -26,10 +26,13 @@ module.exports = class SystemairIAMModbusDriver extends Homey.Driver {
       });
       await api.checkConnection(data.ipaddress);
 
+      // Each unit needs its own device id, otherwise Homey treats a second
+      // unit as already paired ("no new device found"). Devices paired before
+      // this change keep their old id 'x.x.x.x'.
       devices = [{
-        name: `Systemair Save Connect`,
+        name: `Systemair Save Connect (${data.ipaddress})`,
         data: {
-          id: 'x.x.x.x',
+          id: `saveconnect-${data.ipaddress}`,
         },
         settings: {
           IP_Address: data.ipaddress
