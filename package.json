@@ -22,7 +22,7 @@
   },
   "homepage": "https://github.com/balmli/com.systemair#readme",
   "dependencies": {
-    "homey-zwavedriver": "^2.1.5",
+    "homey-zwavedriver": "^2.2.6",
     "http.min": "2.1.0",
     "jsmodbus": "^4.0.6",
     "jwt-decode": "^3.1.2",
