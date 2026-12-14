@@ -2,7 +2,7 @@
 
 const http = require('http.min');
 const WebSocket = require('ws');
-const jwt_decode = require('jwt-decode');
+const { jwtDecode } = require('jwt-decode');
 const { default: PQueue } = require('p-queue');
 
 module.exports = class SystemairIAMApi {
@@ -73,7 +73,7 @@ module.exports = class SystemairIAMApi {
     try {
       const token = this._device.getStoreValue('token');
       if (token) {
-        const decoded = jwt_decode(token);
+        const decoded = jwtDecode(token);
         const now = new Date().getTime();
         if (now - decoded.iat * 1000 > 86400 * 1000) {
           this._logger('Will refresh token');
