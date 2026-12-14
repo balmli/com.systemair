@@ -20,17 +20,20 @@ Drivers:
 ```bash
 npm ci              # install locked dependencies
 npm run build       # compile TypeScript
+npm test            # unit tests (mocha with tsx, files in test/)
 homey app validate  # validate the app and regenerate app.json
 homey app run       # run on a Homey for development
 ```
 
-There is no automated test suite.
+Tests in `test/` cover the IAM token refresh, Modbus result parsing and the command queue. They are excluded from the TypeScript build and from the published app.
 
 ## Node.js and dependencies
 
 - Homey runs apps on Node.js 24. Use the version in `.nvmrc`; `engines.node` is `>=24`.
 - All dependencies come from npmjs.org. Do not add GitHub Packages or private registries to `.npmrc`, and keep `resolved` URLs in `package-lock.json` on `registry.npmjs.org`.
 - Install with `npm ci`. Run `npm audit` after dependency changes.
+- Several dependencies are ESM-only (p-queue 10). Node.js 24 can `require()` them, but `require()` then returns the module namespace, so use the named or `default` export (`const {default: PQueue} = require('p-queue')`, `const {jwtDecode} = require('jwt-decode')`). Check every `require()` of a package on a major bump, and keep a test that runs that code.
+- `compatibility` in `.homeycompose/app.json` is `>=12.9.0`, the first Homey version that runs apps on Node.js 22.
 
 ## Homey Compose
 
