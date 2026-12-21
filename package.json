@@ -28,7 +28,7 @@
     "jwt-decode": "^4.0.0",
     "p-queue": "10.0.0",
     "source-map-support": "^0.5.21",
-    "ws": "^8.2.2"
+    "ws": "^8.23.2"
   },
   "devDependencies": {
     "@tsconfig/node24": "^24.0.6",
